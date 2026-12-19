@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Molienda">
+<meta name="theme-color" content="#2b1a11">
+<title>Molienda Incapto</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Roboto+Mono:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3e9dd,#150e0a);--ink:light-dark(#2b1a10,#f3e6d8);--mute:light-dark(#7a6150,#b9a291);
+--band:#2b1a11;--crema:#d39a55;--line:light-dark(#dcc8b2,#3a2a1f);--card:light-dark(#e9d9c6,#22170f);
+--field:light-dark(#fffaf3,#2a1d14);--c:#2f8f5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--crema);outline-offset:2px}
+header{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%235a3a26%22%20stroke-width%3D%222%22%20opacity%3D%22.55%22%3E%3Cg%20transform%3D%22translate%2816%2018%29%20rotate%28-30%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2046%29%20rotate%2825%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/64px 64px,linear-gradient(180deg,#3a2416,#24160e);color:#f6e9dc;padding:14px 16px 0;border-bottom:4px solid var(--crema)}
+.wrap{max-width:720px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}
+header h1{white-space:nowrap}
+header h1{font-size:22px;font-weight:800}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{display:block;height:48px;width:auto}
+#sync{font-size:13px;color:#d9c3ae;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0 0;scrollbar-width:none}
+nav button{flex:none;border:0;border-radius:12px 12px 0 0;padding:12px 16px;min-height:44px;background:#3b281e;color:#e7d3c0;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
+main{padding:0 16px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.hero h2{font-size:42px;font-weight:800}
+.hero .kind{color:var(--mute);font-size:15px;margin-top:6px}
+.knob{width:100%;max-width:460px;margin:8px auto 0;text-align:center}
+.knob .cap{font-size:20px!important;font-weight:700;color:var(--ink)!important;margin-top:8px!important}
+.goodline{font-size:15px;color:var(--mute);margin-top:2px}.goodline:empty{display:none}
+.bag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:15px}
+.bag label{margin:0;font-size:15px;color:var(--mute)}
+.bag input{width:auto;min-height:40px;padding:6px 10px}
+#bagAge{font-weight:700}
+.bagtip{font-size:14px;color:var(--mute);margin-top:4px}.bagtip:empty{display:none}
+.next{margin-top:10px}.next:empty{display:none}
+.next .box{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;background:var(--card);border-radius:12px;padding:10px 12px;font-size:15px}
+.next b{font-size:17px}
+.next button,.usebtn{border:0;border-radius:10px;background:var(--c);color:#fff;font-weight:700;padding:0 14px;min-height:44px}
+details.more{border:1px solid var(--line);border-radius:12px;padding:0 12px}
+details.more summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+details.more[open]{padding-bottom:12px}details.more[open]>*+*{margin-top:12px}
+.filebtn{display:flex;align-items:center;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;font-size:16px;color:var(--ink);margin:0;cursor:pointer;position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.paste{margin-top:12px}
+#bksec .check{margin-top:12px}
+.add{background:var(--card);border-radius:0 0 14px 14px;padding:18px 14px;border:0}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.tools .pri{background:var(--band);color:#f6e9dc;border:0}
+nav button.plus{font-size:22px;padding:8px 18px}
+.wheel{transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+@media(prefers-reduced-motion:reduce){.wheel{transition:none}}
+[hidden]{display:none!important}
+.led{--l:#ffb23e;margin-top:14px;background:#0a0c0b;border-radius:16px;padding:12px 14px 10px;color:#e9efe9;box-shadow:inset 0 0 0 1px #222,inset 0 8px 24px rgb(0 0 0/.6)}
+.led[data-st=ok]{--l:#4dff88}.led[data-st=slow]{--l:#ff4d5e}.led[data-st=idle]{--l:#7fd8ff}
+.ledtop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#cfd8d1}
+.ledt{display:flex;align-items:center;gap:7px;font-weight:700;color:#fff}.ledt svg{width:20px;height:20px}
+.ledgoal{font-size:13px;color:#9aa59d;margin-top:4px}
+.ledlbl{color:var(--l);font-weight:700}
+.ledmid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ledn{font:700 clamp(38px,12vw,58px)/1.05 "Roboto Mono",ui-monospace,Menlo,monospace;color:var(--l);text-shadow:0 0 14px color-mix(in srgb,var(--l) 40%,transparent);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;letter-spacing:-1px}
+.ledb{display:flex;align-items:center;gap:6px;flex:none;border:2px solid var(--l);background:transparent;color:var(--l);font-weight:800;border-radius:12px;min-height:56px;padding:0 18px;font-size:17px;box-shadow:0 0 12px color-mix(in srgb,var(--l) 45%,transparent)}
+.led.run .ledb{background:var(--l);color:#0a0c0b}
+.ledbar{position:relative;height:10px;border-radius:5px;background:#1a1f1c;margin-top:8px;overflow:hidden}
+.ledbar .zone{position:absolute;left:62.5%;width:12.5%;top:0;bottom:0;background:rgb(77 255 136/.22);box-shadow:inset 0 0 0 1px rgb(77 255 136/.5)}
+.ledbar .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--l);box-shadow:0 0 10px var(--l)}
+.ledscale{display:flex;justify-content:space-between;font-size:11px;color:#7d877f;margin-top:3px}
+.hero{padding-top:14px!important;gap:0!important}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hrow .status{font-size:13px;margin-top:6px;padding:3px 9px}
+.hrow .lock{margin-top:4px;flex:none;padding:0 12px;font-size:15px}
+.hero .kind{margin-top:2px;font-size:14px}
+.led{margin-top:10px!important;padding:10px 12px 8px!important}
+.ledbtns{display:flex;flex-direction:column;gap:6px;flex:none}
+.ledbtns .ledb{min-height:48px;justify-content:center}
+.ledtara{border:1px solid #3a423d;background:#161a18;color:#e9efe9;font-weight:700;border-radius:10px;min-height:38px;padding:0 14px;font-size:15px}
+#dialH{width:min(100%,max(230px,calc(100svh - 400px)));margin:0 auto}
+.ledt small{font-weight:500;color:#9aa59d;font-size:12px}
+header{padding-top:calc(8px + env(safe-area-inset-top))!important}
+.brand img{height:36px!important}
+header h1{font-size:20px!important}
+nav{padding-top:8px!important}
+nav button{padding:9px 14px!important}
+.knob{margin-top:4px!important}
+.hero .bag{margin-top:14px}
+section h3{display:flex;align-items:center;gap:8px}
+section h3::before{content:"";width:22px;height:22px;flex:none;background:var(--crema);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h13v5a5%205%200%200%201-5%205H9a5%205%200%200%201-5-5z%22/%3E%3Cpath%20d%3D%22M17%2011h1.5a2.5%202.5%200%200%201%200%205H17%22/%3E%3Cpath%20d%3D%22M8%203c-1%201.5%201%202.5%200%204M12%203c-1%201.5%201%202.5%200%204%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M4%209h13v5a5%205%200%200%201-5%205H9a5%205%200%200%201-5-5z%22/%3E%3Cpath%20d%3D%22M17%2011h1.5a2.5%202.5%200%200%201%200%205H17%22/%3E%3Cpath%20d%3D%22M8%203c-1%201.5%201%202.5%200%204M12%203c-1%201.5%201%202.5%200%204%22/%3E%3C/svg%3E") center/contain no-repeat}
+section{border-bottom:1px dashed var(--line)!important}
+nav button{background:#4a2f1f!important;color:#f0dcc6!important}
+nav button[aria-selected=true]{background:var(--bg)!important;color:var(--ink)!important}
+.save{background:linear-gradient(180deg,#4a2c1b,#2b1a11)!important;color:#f8e8d4!important;box-shadow:0 3px 0 #1a0f09}
+:root[data-theme=dark] .save{background:linear-gradient(180deg,#d9a463,#b77d3c)!important;color:#22140b!important;box-shadow:0 3px 0 #7a4f22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .save{background:linear-gradient(180deg,#d9a463,#b77d3c)!important;color:#22140b!important;box-shadow:0 3px 0 #7a4f22}}
+.chips button[aria-pressed=true]{background:#4a2c1b!important;color:#f8e8d4!important;border-color:#4a2c1b!important}
+.timer button{background:var(--crema)!important}
+.led{background:radial-gradient(120% 90% at 30% 0%,#1d140e,#0c0806)!important;box-shadow:inset 0 0 0 1px #3a2a1f,inset 0 8px 24px rgb(0 0 0/.6)!important}
+body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238a5a38%22%20stroke-width%3D%222%22%20opacity%3D%22.13%22%3E%3Cg%20transform%3D%22translate%2816%2018%29%20rotate%28-30%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2046%29%20rotate%2825%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,var(--bg)}
+:root[data-theme=dark] body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c08a5c%22%20stroke-width%3D%222%22%20opacity%3D%22.12%22%3E%3Cg%20transform%3D%22translate%2816%2018%29%20rotate%28-30%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2046%29%20rotate%2825%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,var(--bg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c08a5c%22%20stroke-width%3D%222%22%20opacity%3D%22.12%22%3E%3Cg%20transform%3D%22translate%2816%2018%29%20rotate%28-30%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2046%29%20rotate%2825%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px,var(--bg)}}
+.stage{margin:12px -4px 0;padding:12px 12px 16px;border-radius:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236b452c%22%20stroke-width%3D%222%22%20opacity%3D%22.6%22%3E%3Cg%20transform%3D%22translate%2816%2018%29%20rotate%28-30%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2046%29%20rotate%2825%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/64px 64px,radial-gradient(130% 90% at 50% 20%,#4a2e1c,#1e120b);color:#f6e9dc;box-shadow:0 10px 30px rgb(43 26 17/.35),inset 0 0 0 1px rgb(255 255 255/.06)}
+.stage .led{margin-top:0!important}
+.stage .knob .cap{color:#fff!important}
+.stage .goodline{color:#e2c9b0}
+.stage .ruler{color:#f3e6d8!important}
+.stage .next .box{background:rgb(255 255 255/.1);color:#fff}
+main>section,#addsec{background:color-mix(in srgb,var(--bg) 93%,transparent);border-radius:20px;padding:18px 14px!important;margin-top:14px;border:0!important;box-shadow:0 4px 18px rgb(43 26 17/.08)}
+main{padding-bottom:30px}
+.hero{border-bottom:0!important}
+.hero h2{text-shadow:0 1px 0 var(--bg)}
+.hero .ruler{max-width:none!important;margin-top:14px}
+.eur{display:block;width:100%;height:auto}
+.eur text{font-family:Archivo,Inter,sans-serif}
+.knob .cap{font-size:13px;color:var(--mute);margin-top:2px}
+.fdial{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;justify-items:center;margin-top:8px}
+#dialF{width:min(100%,300px)}#rulerF{width:100%}
+.lock{display:flex;align-items:center;gap:8px;margin-top:10px;border:2px solid var(--c);background:var(--field);color:var(--ink);border-radius:12px;padding:0 14px;min-height:44px;font-weight:700}
+.lock[aria-pressed=true]{background:var(--c);color:#fff}
+.lock svg{width:18px;height:18px}
+.status{font-size:14px;margin-top:10px;display:inline-block;padding:4px 10px;border-radius:99px;background:var(--card)}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+section h3{font-size:20px;font-weight:700;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0}
+.facts div{border-top:1px solid var(--line);padding-top:6px}
+.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-weight:500}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.notes span{background:var(--c);color:#fff;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:600}
+.desc{color:var(--mute);margin:10px 0 0}
+.bars{display:grid;gap:7px;margin-top:16px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px}
+.bar b{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar b i{display:block;height:100%;background:var(--c)}
+.bar span:last-child{text-align:right;color:var(--mute)}
+.tip{background:var(--card);border-left:4px solid var(--crema);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+form{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+input,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);min-height:44px}
+textarea{min-height:64px;resize:vertical}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}
+.step button{border:0;background:var(--card);font-size:22px;font-weight:700;min-height:48px}
+.step output{display:grid;place-items:center;font-weight:700;font-size:17px;text-align:center;padding:0 4px}
+.fine{background:var(--card);border-radius:12px;padding:12px}
+.frow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.frow button{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:0 12px;min-height:44px;font-weight:600;font-size:14px}
+.frow output{text-align:center;font-weight:700}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;accent-color:var(--c)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-6px}
+.ruler{display:block;width:100%;height:auto;margin-top:8px}
+.ruler text{font:800 18px Archivo,Inter,sans-serif;fill:currentColor}
+.readout{font-weight:700;margin-top:4px;text-align:center}
+.goodline{font-size:15px;color:var(--mute);margin-top:2px}.goodline:empty{display:none}
+.hero .ruler{margin-top:12px;max-width:340px;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--field);border-radius:99px;padding:10px 16px;min-height:44px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer{display:flex;gap:10px;align-items:center}
+.timer input{flex:1}
+.timer button{flex:none;border:0;border-radius:10px;background:var(--crema);color:#1d1410;font-weight:700;padding:0 16px;min-height:44px}
+.timer button.on{background:#c0392b;color:#fff}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}
+.check input{width:22px;height:22px;min-height:0}
+.save{border:0;border-radius:12px;background:var(--band);color:#f6e9dc;font-weight:700;font-size:17px;min-height:52px}
+:root[data-theme=dark] .save{background:var(--crema);color:#1d1410}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .save{background:var(--crema);color:#1d1410}}
+#verdict:empty{display:none}
+ul{list-style:none;margin:0;padding:0}
+.shot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.shot .g{font-family:Archivo,sans-serif;font-weight:800;font-size:19px;min-width:96px}
+.shot .m{font-size:14px;color:var(--mute)}
+.shot .m b{color:var(--ink);font-weight:600}
+.shot .ok{color:var(--c);font-weight:700}
+.shot .del{border:0;background:none;color:var(--mute);min-height:44px;min-width:44px;font-size:14px}
+.shot .del.arm{color:#c0392b;font-weight:700}
+.shot .adv{grid-column:2/4;font-size:14px}
+.empty{color:var(--mute)}
+.gear{display:grid;gap:8px;font-size:15px}
+.gear div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+.gear span:first-child{color:var(--mute)}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tools button{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;gap:12px;align-items:center;font-size:15px;max-width:calc(100% - 32px)}
+#toast button{border:0;background:none;color:var(--crema);font-weight:700;min-height:36px}
+@media(max-width:480px){.hero h2{font-size:38px}.bar{grid-template-columns:76px minmax(0,1fr) 36px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="brand"><img src="logo.png" alt="Logo IFL" width="58" height="43"><h1>Molienda Incapto</h1></div><span id="sync" hidden>Cargando…</span></div>
+  <nav id="tabs" role="tablist" aria-label="Cafés"></nav>
+</div></header>
+<main class="wrap">
+  <section id="addsec" class="add" hidden>
+    <h3>Añadir café</h3>
+    <form id="addf">
+      <div><label for="aName">Nombre</label><input id="aName" maxlength="40" required placeholder="p. ej. Etiopía"></div>
+      <div><label for="aKind">Tipo o descripción corta</label><input id="aKind" maxlength="80" placeholder="Origen · Aromático"></div>
+      <div><label for="aNotes">Notas de cata (separadas por comas)</label><input id="aNotes" maxlength="160" placeholder="Frutos rojos, floral, cacao"></div>
+      <div><label>Color</label><div class="sw" id="aColor"></div></div>
+      <div class="row">
+        <div><label for="aN">Empezar en el número</label><input id="aN" type="number" inputmode="numeric" min="0" max="19" value="8"></div>
+        <div><label for="aW">y rayas</label><input id="aW" type="number" inputmode="numeric" min="0" max="3" value="0"></div>
+      </div>
+      <div class="tools"><button type="submit" class="pri">Añadir</button><button type="button" id="aCancel">Cancelar</button></div>
+    </form>
+  </section>
+  <div class="hero">
+    <div class="hrow">
+      <div><h2 id="name"></h2><div class="kind" id="kind"></div><div class="status" id="status"></div></div>
+      <button type="button" class="lock" id="lock" aria-pressed="false"></button>
+    </div>
+    <div class="stage">
+      <div class="led" id="led" data-st="idle">
+        <div class="ledtop"><span class="ledt" title="Objetivo 25–30 s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M12 2.5v3.5M18.5 6.5l1.5-1.5"/></svg>Cronómetro <small>· objetivo 25–30 s</small></span><span class="ledlbl" id="ledLbl">Listo</span></div>
+        <div class="ledmid"><div class="ledn" id="ledN" aria-live="off">00:00.0</div><div class="ledbtns"><button type="button" class="ledb" id="ledB">Empezar</button><button type="button" class="ledtara" id="ledTara">Tara</button></div></div>
+        <div class="ledbar" aria-hidden="true"><i class="zone"></i><i class="fill" id="ledF"></i></div>
+
+      </div>
+    <div class="knob" aria-live="polite"><div id="dialH"></div><div class="cap" id="dialCap"></div><div class="goodline" id="goodLine"></div><div class="next" id="nextH"></div><div id="rulerH"></div></div>
+    </div>
+    <div class="bag"><label for="bagd">Bolsa abierta el</label><input type="date" id="bagd"><span id="bagAge"></span></div>
+    <div class="bagtip" id="bagTip"></div>
+  </div>
+
+  <section>
+    <h3>Apuntar extracción</h3>
+    <form id="f">
+      <div class="row">
+        <div><label>Número del dial</label>
+          <div class="step"><button type="button" data-s="n" data-d="-1" aria-label="Bajar número">−</button><output id="oN"></output><button type="button" data-s="n" data-d="1" aria-label="Subir número">+</button></div></div>
+        <div><label>Rayas pasadas (0–3)</label>
+          <div class="step"><button type="button" data-s="w" data-d="-1" aria-label="Una raya menos">−</button><output id="oW"></output><button type="button" data-s="w" data-d="1" aria-label="Una raya más">+</button></div></div>
+      </div>
+      <div class="fine">
+        <label for="fr">Dentro del hueco hasta la siguiente raya</label>
+        <div class="frow"><button type="button" data-s="f" data-d="1" aria-label="Un poco más">Un poco más</button><output id="oF"></output><button type="button" data-s="f" data-d="-1" aria-label="Un poco menos">Un poco menos</button></div>
+        <input id="fr" type="range" min="0" max="9" step="1" dir="rtl" aria-label="Posición dentro del hueco, en décimas">
+        <div class="scale"><span>casi la siguiente</span><span>media</span><span>en la raya</span></div>
+        <div class="fdial"><div id="dialF"></div><div id="rulerF"></div></div>
+        <div class="readout" id="oAll"></div>
+      </div>
+<div><label for="yield">Café en taza (g)</label><input id="yield" type="number" inputmode="decimal" step="0.1" min="0" placeholder="p. ej. 32"></div>
+      <div><label for="time">Tiempo (s)</label>
+        <div class="timer"><input id="time" type="number" inputmode="decimal" step="0.1" min="0" placeholder="25–30"><button type="button" id="tbtn">Cronómetro</button></div></div>
+      <div><label>Sabor</label>
+        <div class="chips" id="taste">
+          <button type="button" data-t="acido" aria-pressed="false">Ácido / aguado</button>
+          <button type="button" data-t="bien" aria-pressed="false">Equilibrado</button>
+          <button type="button" data-t="amargo" aria-pressed="false">Amargo / seco</button>
+        </div></div>
+      <label class="check"><input type="checkbox" id="good"> <span id="goodL">Este es el ajuste bueno para este café</span></label>
+      <details class="more"><summary>Más opciones: vuelta, dosis y notas</summary>
+      <div class="row"><div><label>Vuelta (contador)</label><div class="step"><button type="button" data-s="v" data-d="-1" aria-label="Vuelta menos">−</button><output id="oV"></output><button type="button" data-s="v" data-d="1" aria-label="Vuelta más">+</button></div></div><div></div></div>
+      <div><label for="dose">Dosis (g)</label><input id="dose" type="number" inputmode="decimal" step="0.1" min="0"></div>
+      <div><label for="note">Notas</label><textarea id="note" placeholder="Crema, cuerpo, si era con leche…"></textarea></div>
+      </details>
+      <button class="save" type="submit">Guardar extracción</button>
+      <div class="tip" id="verdict" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section>
+    <h3>Historial</h3>
+    <ul id="hist"></ul>
+    <div class="tools"><button type="button" id="copy">Copiar todo (CSV)</button></div>
+  </section>
+
+  <section id="bksec">
+    <h3>Copia de seguridad</h3>
+    <p class="desc">Guarda en un archivo todas las extracciones, los ajustes fijados, las fechas de bolsa y los cafés que añadas. Con «Recuperar» se vuelve a cargar.</p>
+    <div class="tools">
+      <button type="button" id="bkDown">Descargar copia</button>
+      <button type="button" id="bkCopy">Copiar copia</button>
+      <label class="filebtn">Recuperar desde archivo<input type="file" id="bkFile" accept=".json,application/json,text/plain"></label>
+      <button type="button" id="bkPasteBtn">Pegar copia</button>
+    </div>
+    <div id="bkPaste" class="paste" hidden>
+      <label for="bkText">Pega aquí el texto de la copia</label>
+      <textarea id="bkText"></textarea>
+      <div class="tools"><button type="button" id="bkPasteGo">Recuperar lo pegado</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="bkReplace"> Sustituir todo por la copia (si no, solo añade lo que falte)</label>
+    <div class="tip" id="bkMsg" hidden></div>
+  </section>
+
+  <section>
+    <h3>Ficha del café</h3>
+    <dl class="facts" id="facts"></dl>
+    <div class="notes" id="notes"></div>
+    <p class="desc" id="desc"></p>
+    <div class="bars" id="bars"></div>
+    <div class="tip" id="advice"></div>
+    <p class="small" id="src"></p>
+    <div class="tools" id="customTools" hidden><button type="button" id="rmCoffee">Quitar este café</button></div>
+  </section>
+
+  <section>
+    <h3>Tu equipo y receta</h3>
+    <div class="gear">
+      <div><span>Molinillo</span><span>Eureka Mignon Zero 65 All Purpose</span></div>
+      <div><span>Cafetera</span><span>De'Longhi Dedica Arte</span></div>
+      <div><span>Portafiltro</span><span>Sin fondo (naked) 51 mm</span></div>
+      <div><span>Dosis</span><span>16 g</span></div>
+      <div><span>Objetivo</span><span>≈32 g en taza (1:2), 25–30 s</span></div>
+    </div>
+    <div class="tip">El dial del Zero 65 va del 0 al 19 con 3 rayas entre número y número, y tiene contador de vueltas. Girar en sentido horario (hacia números más bajos) es más fino. Para espresso normalmente no sales de una vuelta. Si sale en menos de 25 s o ácido, cierra un poco (más fino). Si pasa de 30 s o amarga, abre (más grueso). Toca solo la molienda entre una prueba y otra.<br><br>Para apuntar dónde queda el dial: número, rayas enteras que has pasado y, dentro del hueco hasta la siguiente raya, la posición en décimas (5 es la mitad, 4 media menos un poco, 6 media y un poco).<br><br>Ojo con los 16 g: en muchos cestillos de 51 mm cabe 14–15 g. Si la pastilla sale marcada por la ducha o encharcada, comprueba la capacidad de tu cestillo o baja a 15 g.</div>
+  </section>
+</main>
+<div id="toast" role="status"><span id="tmsg"></span><button type="button" id="tundo">Deshacer</button></div>
+
+<script>
+{
+const COFFEES=[
+ {id:"brasil",name:"Brasil",color:"#2f8f5b",kind:"Origen · Tradicional · ideal con leche",base:{n:8,r:0.5},
+  facts:[["Región","Minas Gerais"],["Finca","Fazendas (coop. SanCoffee)"],["Altitud","950–1050 m"],["Proceso","Natural"],["Variedad","Mundo Novo, Catuaí Vermelho"],["Puntuación SCA","83"]],
+  notes:["Cacao","Caramelo","Frutos secos"],
+  desc:"Dulce, con cuerpo y acidez baja. Incapto lo recomienda con leche o bebida vegetal.",
+  prof:[60,60,60,60,80,80,80,80],
+  advice:"Ajustado en 8 + media raya (vuelta 0). Natural de tueste medio-alto y poca acidez: 16 g → 32 g en 25–30 s le va bien. Si lo notas plano, prueba 30–34 g de salida antes de tocar la molienda.",
+  src:"Ficha de Incapto (versión catalana) y copia de su ficha en castellano."},
+ {id:"strong",name:"Strong Blend",color:"#8a4b2a",kind:"Blend · Tradicional · ideal para espresso",base:{n:7,r:2},
+  facts:[["Origen","Laos, Brasil, Perú"],["Composición","80 % arábica + 20 % robusta fino (Laos)"],["Altitud","600–1500 m"],["Proceso","Natural y lavado"],["Variedad","Bourbon, Catuaí Vermelho, TR4"],["Puntuación SCA","82"]],
+  notes:["Cacao","Toque cítrico","Azúcar de caña"],
+  desc:"Pensado para quien busca un café fuerte y amargo. Brasil aporta la base de chocolate, Perú algo de acidez cítrica y el robusta cuerpo, crema y amargor.",
+  prof:[60,40,40,40,100,100,80,100],
+  advice:"Ajustado en 7 + 2 rayas (vuelta 0). El robusta da mucha crema y amargor: si sale demasiado amargo, corta antes (28–30 g) en lugar de engrosar mucho la molienda.",
+  src:"Ficha de Incapto. Sus propias páginas no coinciden en las notas de cata; he puesto las que encajan con la descripción del producto."},
+ {id:"colombia",name:"Colombia",color:"#c99a00",kind:"Origen · Aromático · ideal para café solo",base:null,start:{n:8,r:0},
+  facts:[["Región","Huila (Pitalito y Acevedo)"],["Finca","Cadefihuila"],["Altitud","1400–1800 m"],["Proceso","Lavado"],["Variedad","Castillo Supremo"],["Puntuación SCA","84"]],
+  notes:["Cacao","Panela / azúcar de caña","Cítrico (limón)","Fragancia floral"],
+  desc:"Fragancia floral, base de cacao y panela, cuerpo cremoso y un toque cítrico de limón.",
+  prof:[80,80,80,60,60,80,80,60],
+  advice:"Sin ajustar todavía. Mismo nivel de tueste que el Brasil, así que empieza cerca de 8 y corrige por tiempo. Es un lavado con más acidez: si sale ácido dentro de los 30 s, prueba 1:2,2 (unos 35 g) o un poco más fino.",
+  src:"Ficha de Incapto."},
+ {id:"guatemala",name:"Guatemala",color:"#2b6cb0",kind:"Origen ecológico · Aromático",base:null,start:{n:7,r:2},
+  facts:[["Región","Quetzaltenango"],["Finca","Mujeres de Chuva"],["Altitud","1400 m"],["Proceso","Lavado"],["Variedad","Bourbon, Catuaí, Anacafé 14"],["Puntuación SCA","84"]],
+  notes:["Cacao","Frutos secos (almendra)","Azúcar de caña","Toque floral"],
+  desc:"Ecológico, con buen cuerpo y textura melosa, notas florales suaves, base dulce y un toque a almendra.",
+  prof:[80,80,80,80,60,60,60,60],
+  advice:"Sin ajustar todavía. Es el de tueste más claro de los cuatro y el grano claro suele pedir molienda más fina: empieza sobre 7 + 2 rayas, más fino que el Brasil, y corrige por tiempo. Tiene la acidez más alta del grupo.",
+  src:"Ficha de Incapto."}
+];
+const LBL=["Intensidad","Aroma","Sabor","Acidez","Cuerpo","Amargor","Tueste","Fuerza"];
+const LS="molienda-shots-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let customsLoaded=false,shownId=null,shots={},cur=COFFEES[0].id,form={n:8,r:0.75},taste=null,db=null,uid=null,live=false;
+try{shots=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){shots={}}
+try{const h=decodeURIComponent(location.hash.slice(1));if(allC().some(c=>c.id===h))cur=h}catch(e){}
+
+const FR=["","un pelín","un cuarto de raya","casi media raya","media raya menos un poco","media raya","media raya y un poco","pasada la media raya","casi la raya","rozando la raya"];
+const split=r=>{let w=Math.floor(r+1e-9),f=Math.round((r-w)*10);if(f>=10){w++;f=0}return{w,f}};
+function rayas(r){
+  const {w,f}=split(r);
+  const W=w?w+(w===1?" raya":" rayas"):"";
+  if(!f)return W;
+  return (W?W+" + ":"")+FR[f];
+}
+const fmt=g=>g.n+(g.r?" + "+rayas(g.r):"");
+const num=g=>{const {w,f}=split(g.r);return g.n+" + "+(w+f/10).toLocaleString("es-ES",{minimumFractionDigits:1})+" rayas"};
+const RM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
+const Z=33;
+const angleOf=g=>{const {w,f}=split(g.r);return Z+(g.n+(w+f/10)/4)*18};
+function eureka(g,big,lk,p,rot){
+  const P=(r,ang)=>{const q=ang*Math.PI/180;return[(r*Math.sin(q)).toFixed(1),(-r*Math.cos(q)).toFixed(1)]};
+  let t="";
+  for(let i=0;i<=68;i++){const maj=i%4===0,ang=Z+i*4.5,[x1,y1]=P(maj?60:68,ang),[x2,y2]=P(86,ang);
+    t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f4f1ec" stroke-width="${maj?2.4:1.5}"/>`;
+    if(maj){const[x,y]=P(94,ang);t+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="700" fill="#f4f1ec">${i/4}</text>`}}
+  let kn="";for(let i=0;i<120;i++)kn+=`<line x1="0" y1="-103" x2="0" y2="-112" stroke="${i%2?"#060606":"#5c5c5c"}" stroke-width="2.2" transform="rotate(${i*3})"/>`;
+  const lev="M-21 132 L-21 -40 Q-21 -52 -12 -58 L0 -80 L12 -58 Q21 -52 21 -40 L21 132 Z";
+  return `<svg class="eur" viewBox="-122 -122 244 262" role="img" aria-label="Dial en ${esc(fmt(g))}, vuelta ${g.v||0}">
+  <defs>
+    <radialGradient id="${p}rim" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#555"/><stop offset=".6" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></radialGradient>
+    <radialGradient id="${p}face" cx="45%" cy="38%" r="65%"><stop offset="0" stop-color="#262626"/><stop offset=".75" stop-color="#141414"/><stop offset="1" stop-color="#090909"/></radialGradient>
+    <radialGradient id="${p}hub" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3d3d3d"/><stop offset=".55" stop-color="#121212"/><stop offset="1" stop-color="#020202"/></radialGradient>
+    <linearGradient id="${p}lev" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#030303"/><stop offset=".3" stop-color="#262626"/><stop offset=".45" stop-color="#3b3b3b"/><stop offset=".6" stop-color="#1d1d1d"/><stop offset="1" stop-color="#030303"/></linearGradient>
+    <linearGradient id="${p}light" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <linearGradient id="${p}win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a0d10"/><stop offset="1" stop-color="#a2262c"/></linearGradient>
+    <filter id="${p}blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <ellipse cx="0" cy="9" rx="113" ry="111" fill="#000" opacity=".45" filter="url(#${p}blur)"/>
+  <g class="wheel" style="transform:rotate(${rot.toFixed(2)}deg)">
+    <circle r="112" fill="url(#${p}rim)"/>${kn}
+    <circle r="102" fill="#040404"/><circle r="100" fill="url(#${p}face)"/>${t}
+  </g>
+  <circle r="112" fill="url(#${p}light)"/>
+  <circle r="100" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.2"/>
+  <circle cy="4" r="55" fill="#000" opacity=".6" filter="url(#${p}blur)"/>
+  <circle r="52" fill="url(#${p}hub)"/><circle r="51.5" fill="none" stroke="#3a3a3a" stroke-width="1"/>
+  <g transform="rotate(180)">
+    <path d="${lev}" transform="translate(-4 -6)" fill="#000" opacity=".55" filter="url(#${p}blur)"/>
+    <path d="${lev}" fill="url(#${p}lev)" stroke="#4d4b49" stroke-width="1.2"/>
+    <path d="M-8 120 L-8 -36 Q-8 -46 -4 -52" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="0" y1="-80" x2="0" y2="-62" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(0 98) rotate(180)"><rect x="-11" y="-9" width="22" height="18" rx="4" fill="#050505"/><rect x="-9" y="-7" width="18" height="14" rx="3" fill="url(#${p}win)"/><text y="0.5" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#fff">${g.v||0}</text></g>
+  </g></svg>`;
+}
+function drawDial(el,g,big,lk){
+  const target=180-angleOf(g);
+  const prev=el._a==null?target:el._a;
+  const to=prev+(((target-prev)%360)+540)%360-180;
+  el.innerHTML=eureka(g,big,lk,el.id,prev);
+  el._a=to;
+  const w=el.querySelector(".wheel");
+  if(Math.abs(to-prev)<.01||RM){w.style.transform=`rotate(${to}deg)`;return}
+  w.getBoundingClientRect();
+  requestAnimationFrame(()=>{w.style.transform=`rotate(${to}deg)`});
+}
+function ruler(g){
+  const {w,f}=split(g.r),pos=w+f/10,K=4,W=340,x0=24,step=(W-48)/K,x=W-x0-pos*step;
+  let t="";
+  for(let i=0;i<=K;i++){const X=W-x0-i*step;t+=`<line x1="${X}" x2="${X}" y1="${i?30:20}" y2="56" stroke="currentColor" stroke-width="${i?2:3}" opacity="${i?.7:1}"/>`;if(i&&i<K)t+=`<line x1="${X+step/2}" x2="${X+step/2}" y1="48" y2="56" stroke="currentColor" stroke-width="1" opacity=".35"/>`}
+  return `<svg class="ruler" viewBox="0 -4 ${W} 80" role="img" aria-label="${fmt(g)}"><line x1="${x0}" x2="${W-x0}" y1="56" y2="56" stroke="currentColor" stroke-width="2" opacity=".5"/>${t}<text x="${W-x0}" y="15" text-anchor="middle">${g.n}</text><text x="${x0}" y="15" text-anchor="middle" opacity=".55">${(g.n+1)%20}</text><path d="M${x} 58 l-10 16 h20z" fill="var(--c)"/><line x1="${x}" x2="${x}" y1="22" y2="58" stroke="var(--c)" stroke-width="5"/></svg>`;
+}
+const val=g=>g.n*100+g.r*10;
+const isHex=c=>/^#[0-9a-f]{6}$/i.test(c||"");
+const customs=()=>Object.values(shots).filter(x=>x.type==="coffee"&&!x.deleted).sort((a,b)=>a.ts-b.ts).map(x=>({id:x.coffee,name:String(x.name||"Café").slice(0,40),color:isHex(x.color)?x.color:"#7a5c48",kind:String(x.kind||"Añadido por ti").slice(0,80),base:null,start:{n:Math.max(0,Math.min(19,x.n|0)),r:Math.max(0,Math.min(3.9,+x.r||0))},facts:[],notes:Array.isArray(x.notes)?x.notes.map(String).slice(0,8):[],desc:"",prof:null,advice:"Café añadido por ti. Empieza en la posición que pusiste y corrige con la siguiente prueba que te sugiere la app.",src:"Añadido por ti.",custom:true,doc:x.id}));
+const allC=()=>COFFEES.concat(customs());
+const coffee=()=>allC().find(c=>c.id===cur)||COFFEES[0];
+const lockOf=id=>{const L=shots["lock-"+id];return L&&L.locked?L:null};
+const list=id=>Object.values(shots).filter(s=>s.coffee===id&&!s.type).sort((a,b)=>b.ts-a.ts);
+function goodOf(c){
+  const g=list(c.id).find(s=>s.good);
+  if(g)return{n:g.n,r:g.r,v:g.v||0};
+  return c.base?{...c.base,v:0}:null;
+}
+function current(c){
+  const L=lockOf(c.id);
+  if(L&&!list(c.id).length)return{g:{n:L.n,r:L.r,v:L.v||0},how:"Ajuste fijado",locked:true};
+  const last=list(c.id)[0];
+  if(last){const d=new Date(last.ts);return{g:{n:last.n,r:last.r,v:last.v||0},how:"Última extracción, "+d.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+(last.good?" · ajuste bueno":"")}}
+  const G=goodOf(c);
+  if(G)return{g:G,how:"Ajuste bueno"};
+  return{g:{...c.start,v:0},how:"Punto de partida sugerido"};
+}
+function suggest(s){
+  const t=+s.time;let d=0,why="";
+  if(t&&t<25){d=-Math.min(8,Math.max(1,Math.round((27.5-t)/1.5)));why="salió rápido, "+t+" s"}
+  else if(t&&t>30){d=Math.min(8,Math.max(1,Math.round((t-27.5)/1.5)));why="salió lento, "+t+" s"}
+  else if(s.taste==="acido"){d=-2;why="salió ácido"}
+  else if(s.taste==="amargo"){d=2;why="salió amargo"}
+  else return null;
+  const {w,f}=split(s.r);let T=s.n*40+w*10+f+d;T=Math.max(0,Math.min(799,T));
+  const n=Math.floor(T/40),rem=T-n*40,W=Math.floor(rem/10),F=rem%10;
+  return{g:{n,r:+(W+F/10).toFixed(1),v:s.v||0},why,finer:d<0};
+}
+let nextG=null;
+function nextHTML(sg){
+  if(!sg)return"";
+  return `<div class="box"><span>Siguiente prueba (${esc(sg.why)}): ${sg.finer?"más fino":"más grueso"}</span><b>${esc(fmt(sg.g))}</b><button type="button" data-use>Usar esta posición</button></div>`;
+}
+function advise(s){
+  const t=+s.time,out=[];
+  if(t){
+    if(t<25)out.push("Ha salido rápido ("+t+" s): ve un poco más fino.");
+    else if(t>30)out.push("Ha salido lento ("+t+" s): ve un poco más grueso.");
+    else out.push("Tiempo dentro de 25–30 s.");
+  }
+  if(s.taste==="acido")out.push(t&&t>30?"Ácido aun siendo lento: sube la salida de café en taza antes de tocar la molienda.":"Ácido: más fino o más salida.");
+  if(s.taste==="amargo")out.push(t&&t<25?"Amargo aun siendo rápido: corta antes (menos salida).":"Amargo: más grueso o corta antes.");
+  if(s.taste==="bien"&&t>=25&&t<=30)out.push("Si te gusta así, márcalo como ajuste bueno.");
+  if(s.dose&&s.yield)out.push("Ratio 1:"+(s.yield/s.dose).toFixed(1)+".");
+  return out.join(" ");
+}
+
+function renderTabs(){
+  if(!allC().some(c=>c.id===cur)&&customsLoaded)cur=COFFEES[0].id;
+  $("tabs").innerHTML=allC().map(c=>`<button role="tab" data-c="${esc(c.id)}" aria-selected="${c.id===cur}"><i style="background:${c.color}"></i>${esc(c.name)}</button>`).join("")+`<button type="button" class="plus" data-add aria-label="Añadir café">+</button>`;
+}
+function renderCoffee(reset=true){
+  const c=coffee(),k=current(c);
+  document.documentElement.style.setProperty("--c",c.color);
+  $("name").textContent=c.name;$("kind").textContent=c.kind;$("status").textContent=k.how;
+  const lk=!!lockOf(c.id),lb=$("lock");lb.setAttribute("aria-pressed",lk);
+  lb.innerHTML=(lk?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Desbloquear':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>Fijar posición');
+  $("good").disabled=lk;$("goodL").textContent=lk?"Hay un ajuste fijado: desbloquéalo para cambiarlo":"Este es el ajuste bueno para este café";
+  {const L=lockOf(c.id),G=goodOf(c);drawDial($("dialH"),k.g,true,L);$("dialCap").textContent=fmt(k.g)+" · vuelta "+(k.g.v||0);$("goodLine").textContent=L?(fmt(L)===fmt(k.g)?"Fijado en esta posición":"Ajuste fijado: "+fmt(L)):(G&&fmt(G)!==fmt(k.g)?"Ajuste bueno: "+fmt(G):"")}$("rulerH").innerHTML=ruler(k.g);
+  shownId=c.id;
+  {const last=list(c.id)[0],sg=last&&!lockOf(c.id)?suggest(last):null;nextG=sg?sg.g:null;$("nextH").innerHTML=nextHTML(sg)}
+  {const B=shots["bag-"+c.id],dv=B&&/^\d{4}-\d{2}-\d{2}$/.test(B.date)?B.date:"";$("bagd").value=dv;
+   if(dv){const [y,m,d]=dv.split("-").map(Number),t0=new Date(),days=Math.round((new Date(t0.getFullYear(),t0.getMonth(),t0.getDate())-new Date(y,m-1,d))/864e5);
+     $("bagAge").textContent=days>=0?(days===1?"1 día":days+" días"):"";
+     $("bagTip").textContent=days>30?"Lleva más de un mes abierta: el café suele correr más rápido con el tiempo. Si pasa, ve algo más fino.":days>=21?"Pasadas unas semanas el café puede empezar a correr más rápido.":""}
+   else{$("bagAge").textContent="";$("bagTip").textContent=""}}
+  $("facts").innerHTML=c.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("");
+  $("notes").innerHTML=c.notes.map(n=>`<span>${esc(n)}</span>`).join("");
+  $("customTools").hidden=!c.custom;
+  $("desc").textContent=c.desc;
+  $("bars").innerHTML=(c.prof||[]).map((p,i)=>`<div class="bar"><span>${LBL[i]}</span><b><i style="width:${p}%"></i></b><span>${p}%</span></div>`).join("");
+  $("advice").textContent=c.advice;$("src").textContent="Fuente: "+c.src;
+  renderHist();
+  if(!reset)return;
+  const last=list(c.id)[0];
+  form=last?{n:last.n,r:last.r,v:last.v||0}:{...k.g,v:k.g.v||0};
+  $("dose").value=last?.dose||16;$("yield").value="";$("time").value="";$("note").value="";$("good").checked=false;
+  taste=null;syncTaste();renderForm();$("verdict").textContent="";
+}
+function renderForm(){const {w,f}=split(form.r);$("oN").textContent=form.n;$("oV").textContent=form.v||0;drawDial($("dialF"),form,false,lockOf(cur));$("oW").textContent=w;$("fr").value=f;$("oF").textContent=f?FR[f]:"justo en la raya";$("rulerF").innerHTML=ruler(form);$("oAll").textContent=fmt(form)+"  ("+num(form)+")"}
+function syncTaste(){for(const b of $("taste").children)b.setAttribute("aria-pressed",b.dataset.t===taste)}
+const TL={acido:"ácido",bien:"equilibrado",amargo:"amargo"};
+function renderHist(){
+  const L=list(cur);
+  if(!L.length){$("hist").innerHTML=`<li class="empty">Aún no hay extracciones de este café.</li>`;return}
+  $("hist").innerHTML=L.map(s=>{
+    const d=new Date(s.ts);
+    const bits=[s.dose?`<b>${esc(s.dose)} g</b>`:"",s.yield?`→ <b>${esc(s.yield)} g</b>`:"",s.time?`en <b>${esc(s.time)} s</b>`:"",s.taste?esc(TL[s.taste]||""):""].filter(Boolean).join(" ");
+    return `<li class="shot" data-id="${esc(s.id)}"><div class="g">${esc(fmt(s))}</div>
+      <div class="m">${d.toLocaleDateString("es-ES",{day:"numeric",month:"short"})} ${d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})}${s.good?' · <span class="ok">ajuste bueno</span>':""}<br>${bits}${s.note?"<br>"+esc(s.note):""}</div>
+      <button class="del" type="button" data-del="${esc(s.id)}">Borrar</button>
+      <div class="adv">${esc(advise(s))}</div></li>`}).join("");
+}
+
+function persistLocal(){try{localStorage.setItem(LS,JSON.stringify(shots))}catch(e){}}
+async function put(s){shots[s.id]=s;persistLocal();if(db&&uid){try{await db.doc("data/users/"+uid+"/"+s.id).set(s)}catch(e){setSync(false)}}}
+async function drop(id){delete shots[id];persistLocal();if(db&&uid){try{await db.doc("data/users/"+uid+"/"+id).delete()}catch(e){setSync(false)}}}
+function setSync(ok){live=ok;$("sync").textContent=ok?"Guardado en tu cuenta":"Guardado solo en este móvil"}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;cur=b.dataset.c;try{history.replaceState(null,"","#"+cur)}catch(x){}renderTabs();renderCoffee()});
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{
+  const d=+b.dataset.d;
+  let {w,f}=split(form.r);
+  let n=form.n;
+  if(b.dataset.s==="v"){form.v=Math.max(0,Math.min(9,(form.v||0)+d));renderForm();return}
+  if(b.dataset.s==="n")n=Math.max(0,Math.min(19,n+d));
+  else if(b.dataset.s==="w"){w+=d;if(w>3){if(n<19){n++;w=0}else w=3}if(w<0){if(n>0){n--;w=3}else w=0}}
+  else{f+=d;if(f<0){if(w>0){w--;f=9}else if(n>0){n--;w=3;f=9}else f=0}if(f>9){if(w<3){w++;f=0}else if(n<19){n++;w=0;f=0}else f=9}}
+  form.n=n;
+  form.r=+(w+f/10).toFixed(1);
+  renderForm();
+}));
+$("fr").addEventListener("input",e=>{const {w}=split(form.r);form.r=+(w+(+e.target.value)/10).toFixed(1);renderForm()});
+$("taste").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;taste=taste===b.dataset.t?null:b.dataset.t;syncTaste()});
+
+let t0=0,tick=null;
+function showT(sec,running){
+  {const m=Math.floor(sec/60),r=sec-m*60;$("ledN").textContent=String(m).padStart(2,"0")+":"+(r<10?"0":"")+r.toFixed(1)}
+  $("ledF").style.width=Math.min(100,sec/40*100)+"%";
+  const L=$("led");
+  L.dataset.st=sec===0&&!running?"idle":sec<25?"fast":sec<=30?"ok":"slow";
+  L.classList.toggle("run",running);
+  $("ledLbl").textContent=running?(sec<25?"Extrayendo…":sec<=30?"En rango":"Pasado de 30 s"):sec===0?"Listo":sec<25?"Rápido: "+sec.toFixed(1)+" s":sec<=30?"En rango: "+sec.toFixed(1)+" s":"Lento: "+sec.toFixed(1)+" s";
+}
+function toggleTimer(){
+  const b=$("tbtn"),B=$("ledB");
+  if(tick){clearInterval(tick);tick=null;const sec=(performance.now()-t0)/1000;
+    b.textContent="Cronómetro";b.classList.remove("on");B.textContent="Otra vez";$("time").value=sec.toFixed(1);showT(sec,false);toast("Tiempo apuntado: "+sec.toFixed(1)+" s",null);return}
+  t0=performance.now();b.textContent="Parar";b.classList.add("on");B.textContent="Parar";
+  tick=setInterval(()=>{const sec=(performance.now()-t0)/1000;$("time").value=sec.toFixed(1);showT(sec,true)},100);
+  showT(0,true);
+}
+$("tbtn").addEventListener("click",toggleTimer);
+$("ledB").addEventListener("click",toggleTimer);
+$("ledTara").addEventListener("click",()=>{
+  if(tick){t0=performance.now();$("time").value="0.0";showT(0,true);return}
+  $("time").value="";$("ledB").textContent="Empezar";showT(0,false);
+});
+showT(0,false);
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(tick)$("tbtn").click();
+  const num=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:null};
+  const s={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),coffee:cur,ts:Date.now(),n:form.n,r:+form.r.toFixed(1),v:form.v||0,
+    dose:num($("dose").value),yield:num($("yield").value),time:num($("time").value),taste,note:$("note").value.trim().slice(0,500),good:$("good").checked&&!lockOf(cur)};
+  if(s.good)for(const o of list(cur))if(o.good){await put({...o,good:false})}
+  await put(s);
+  renderCoffee();
+  {const sg=suggest(s);nextG=sg?sg.g:null;$("verdict").innerHTML=esc(advise(s)||"Guardado.")+(sg?'<div class="next">'+nextHTML(sg)+'</div>':(s.time>=25&&s.time<=30&&s.taste!=="acido"&&s.taste!=="amargo"?"<br><b>Repite este ajuste.</b>":""))}
+  toast("Extracción guardada",null);$("ledB").textContent="Empezar";showT(0,false);
+  try{document.querySelector(".hero").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}catch(x){}
+});
+
+let lockArm=false,lockT=null;
+$("lock").addEventListener("click",async()=>{
+  const L=lockOf(cur),c=coffee();
+  if(L){
+    if(!lockArm){lockArm=true;$("lock").lastChild.textContent="¿Seguro? Toca otra vez";clearTimeout(lockT);lockT=setTimeout(()=>{lockArm=false;renderCoffee(false)},3000);return}
+    lockArm=false;clearTimeout(lockT);await put({...L,locked:false,ts:Date.now()});renderCoffee(false);toast("Ajuste desbloqueado",null);return}
+  const k=current(c);
+  await put({id:"lock-"+cur,type:"lock",coffee:cur,locked:true,n:k.g.n,r:k.g.r,v:k.g.v||0,ts:Date.now()});
+  renderCoffee(false);toast("Fijado en "+fmt(k.g),null);
+});
+let armed=null,armT=null,lastDel=null;
+$("hist").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]");if(!b)return;
+  const id=b.dataset.del;
+  if(armed!==id){armed=id;clearTimeout(armT);document.querySelectorAll(".del.arm").forEach(x=>{x.classList.remove("arm");x.textContent="Borrar"});b.classList.add("arm");b.textContent="¿Seguro?";armT=setTimeout(()=>{armed=null;b.classList.remove("arm");b.textContent="Borrar"},3000);return}
+  armed=null;lastDel=shots[id];await drop(id);renderCoffee();toast("Extracción borrada",()=>{if(lastDel){put(lastDel);lastDel=null;renderCoffee()}});
+});
+
+let toastT=null,undoFn=null;
+function toast(m,undo){$("tmsg").textContent=m;undoFn=undo;$("tundo").style.display=undo?"":"none";$("toast").style.display="flex";clearTimeout(toastT);toastT=setTimeout(()=>{$("toast").style.display="none"},5000)}
+$("tundo").addEventListener("click",()=>{if(undoFn)undoFn();undoFn=null;$("toast").style.display="none"});
+
+$("copy").addEventListener("click",async()=>{
+  const rows=[["fecha","cafe","numero","rayas","dosis_g","taza_g","tiempo_s","sabor","ajuste_bueno","notas"]];
+  for(const s of Object.values(shots).filter(x=>!x.type).sort((a,b)=>a.ts-b.ts)){
+    const c=allC().find(x=>x.id===s.coffee);
+    rows.push([new Date(s.ts).toLocaleString("es-ES"),c?c.name:s.coffee,s.n,String(s.r).replace(".",","),s.dose??"",s.yield??"",s.time??"",TL[s.taste]||"",s.good?"sí":"",s.note||""]);
+  }
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\n");
+  try{await navigator.clipboard.writeText(csv);toast("Copiado: pégalo en una hoja de cálculo",null)}catch(x){toast("No se ha podido copiar",null)}
+});
+
+// usar posición sugerida
+document.addEventListener("click",e=>{const b=e.target.closest("[data-use]");if(!b||!nextG)return;form={...nextG};renderForm();toast("Posición puesta en el formulario",null);try{document.querySelector(".fine").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})}catch(x){}});
+// fecha de bolsa
+$("bagd").addEventListener("change",async e=>{const v=e.target.value;if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v))await put({id:"bag-"+cur,type:"bag",coffee:cur,date:v,ts:Date.now()});else if(shots["bag-"+cur])await drop("bag-"+cur);renderCoffee(false)});
+// añadir café
+const SW=["#2f8f5b","#8a4b2a","#c99a00","#2b6cb0","#b03a48","#6b4fa0","#2a8a8a","#5a5a5a"];let aCol=SW[4];
+function renderSw(){$("aColor").innerHTML=SW.map(c=>`<button type="button" data-col="${c}" aria-label="Color ${c}" aria-pressed="${c===aCol}" style="background:${c}"></button>`).join("")}
+$("aColor").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(!b)return;aCol=b.dataset.col;renderSw()});
+$("tabs").addEventListener("click",e=>{if(!e.target.closest("[data-add]"))return;renderSw();$("addsec").hidden=false;$("addsec").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});setTimeout(()=>$("aName").focus(),300)});
+$("aCancel").addEventListener("click",()=>{$("addsec").hidden=true;$("addf").reset()});
+$("addf").addEventListener("submit",async e=>{e.preventDefault();
+  const name=$("aName").value.trim().slice(0,40);if(!name)return;
+  const id="c"+Date.now().toString(36);
+  const n=Math.max(0,Math.min(19,parseInt($("aN").value)||0)),w=Math.max(0,Math.min(3,parseInt($("aW").value)||0));
+  await put({id:"coffee-"+id,type:"coffee",coffee:id,name,kind:$("aKind").value.trim().slice(0,80),notes:$("aNotes").value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),color:aCol,n,r:w,ts:Date.now()});
+  customsLoaded=true;cur=id;$("addsec").hidden=true;$("addf").reset();renderTabs();renderCoffee();toast("Café añadido",null);window.scrollTo({top:0,behavior:RM?"auto":"smooth"})});
+let rmArm=false,rmT=null;
+$("rmCoffee").addEventListener("click",async()=>{const c=coffee();if(!c.custom)return;
+  if(!rmArm){rmArm=true;$("rmCoffee").textContent="¿Seguro? Toca otra vez";clearTimeout(rmT);rmT=setTimeout(()=>{rmArm=false;$("rmCoffee").textContent="Quitar este café"},3000);return}
+  rmArm=false;$("rmCoffee").textContent="Quitar este café";const d=shots[c.doc];if(d)await put({...d,deleted:true,ts:Date.now()});cur=COFFEES[0].id;renderTabs();renderCoffee();toast("Café quitado (sus extracciones se guardan)",null)});
+// copia de seguridad
+let dl=null;(async()=>{try{if(window.claude&&window.claude.use)dl=await window.claude.use("downloads")}catch(e){}})();
+const pad=x=>String(x).padStart(2,"0");
+const bkJSON=()=>JSON.stringify({app:"molienda-incapto",version:2,saved:new Date().toISOString(),docs:Object.values(shots)});
+const bkName=()=>{const d=new Date();return"molienda-copia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json"};
+function bkMsg(t,html){const m=$("bkMsg");m.hidden=false;if(html)m.innerHTML=t;else m.textContent=t}
+$("bkDown").addEventListener("click",async()=>{
+  const n=Object.keys(shots).length;
+  if(!dl&&!window.claude){try{const u=URL.createObjectURL(new Blob([bkJSON()],{type:"application/json"}));const A=document.createElement("a");A.href=u;A.download=bkName();document.body.appendChild(A);A.click();A.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);bkMsg("Copia descargada con "+n+" registros.")}catch(e){bkMsg("No se ha podido descargar. Usa «Copiar copia».")}return}
+  if(!dl){bkMsg("La descarga no está disponible en esta vista. Usa «Copiar copia» y pégala en Notas.");return}
+  try{await dl.save({filename:bkName(),data:bkJSON()});bkMsg("Copia guardada con "+n+" registros.")}
+  catch(e){const c=e&&e.code;bkMsg(c==="declined"?"Descarga cancelada.":c==="rate_limited"?"Ya hay una descarga pendiente; espera un momento.":"No se ha podido descargar aquí. Usa «Copiar copia» y pégala en Notas.")}
+});
+$("bkCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(bkJSON());bkMsg("Copia copiada. Pégala en Notas o donde quieras guardarla.")}catch(e){bkMsg("No se ha podido copiar.")}});
+$("bkPasteBtn").addEventListener("click",()=>{$("bkPaste").hidden=!$("bkPaste").hidden;if(!$("bkPaste").hidden)$("bkText").focus()});
+let pending=null;
+function parseBk(text){
+  let j;try{j=JSON.parse(text)}catch(e){return null}
+  const arr=Array.isArray(j&&j.docs)?j.docs:j&&j.shots&&typeof j.shots==="object"?Object.values(j.shots):null;
+  if(!arr)return null;
+  return arr.filter(d=>d&&typeof d==="object"&&typeof d.id==="string"&&d.id.length<=60&&typeof d.coffee==="string"&&(!d.type||["lock","bag","coffee"].includes(d.type)));
+}
+async function applyBk(docs,replace){
+  let added=0,skipped=0;
+  if(replace){const keep=new Set(docs.map(d=>d.id));for(const id of Object.keys(shots))if(!keep.has(id))await drop(id)}
+  for(const d of docs){if(!replace&&shots[d.id]){skipped++;continue}await put({...d});added++}
+  customsLoaded=true;renderTabs();renderCoffee();
+  bkMsg((added===1?"Recuperado 1 registro":"Recuperados "+added+" registros")+(skipped?" ("+skipped+" ya estaban)":"")+".");
+}
+async function restoreText(text){
+  const docs=parseBk(text);
+  if(!docs){bkMsg("Eso no parece una copia de esta app.");return}
+  if($("bkReplace").checked){pending=docs;bkMsg('Se borrará lo que no esté en la copia y se cargarán '+docs.length+' registros. <button type="button" class="usebtn" id="bkConfirm">Sí, sustituir todo</button>',true);return}
+  await applyBk(docs,false);
+}
+$("bkMsg").addEventListener("click",async e=>{if(e.target.id!=="bkConfirm"||!pending)return;const d=pending;pending=null;await applyBk(d,true)});
+$("bkFile").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await restoreText(await f.text())}catch(x){bkMsg("No se ha podido leer el archivo.")}e.target.value=""});
+$("bkPasteGo").addEventListener("click",()=>restoreText($("bkText").value));
+
+renderTabs();renderCoffee();
+$("sync").textContent="Guardado en este iPhone";
+
+const loadT=setTimeout(()=>{if(!live)setSync(false)},10000);
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [d,u]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!d||!u){clearTimeout(loadT);setSync(false);return}
+    uid=await u.id();db=d;
+    let migrated=false;
+    db.collection("data/users/"+uid).onSnapshot(async snap=>{
+      if(snap.metadata&&snap.metadata.fromCache)return;
+      clearTimeout(loadT);
+      const remote={};for(const doc of snap.docs){const v=doc.data();if(v&&v.id&&v.coffee)remote[v.id]={...v}}
+      if(!migrated){migrated=true;for(const s of Object.values(shots))if(!remote[s.id]){remote[s.id]=s;try{await db.doc("data/users/"+uid+"/"+s.id).set(s)}catch(e){}}}
+      shots=remote;persistLocal();setSync(true);customsLoaded=true;
+      const was=shownId;renderTabs();renderCoffee(coffee().id!==was);
+    },()=>{clearTimeout(loadT);setSync(false)});
+  }catch(e){clearTimeout(loadT);setSync(false)}
+})();
+}
+</script>
+</body>
+</html>
