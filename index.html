@@ -707,7 +707,7 @@ function parseBk(text){
   let j;try{j=JSON.parse(text)}catch(e){return null}
   const arr=Array.isArray(j&&j.docs)?j.docs:j&&j.shots&&typeof j.shots==="object"?Object.values(j.shots):null;
   if(!arr)return null;
-  return arr.filter(d=>d&&typeof d==="object"&&typeof d.id==="string"&&d.id.length<=60&&typeof d.coffee==="string"&&(!d.type||["lock","bag","coffee"].includes(d.type)));
+  return arr.filter(d=>d&&typeof d==="object"&&typeof d.id==="string"&&d.id.length<=60&&typeof d.coffee==="string"&&(!d.type||["lock","bag","coffee","micro"].includes(d.type)));
 }
 async function applyBk(docs,replace){
   let added=0,skipped=0;
