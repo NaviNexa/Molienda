@@ -211,7 +211,7 @@ header h1{white-space:normal;overflow-wrap:normal}
 .stage .knob .cap,.stage .ruler{color:#20272d!important;text-shadow:0 1px 0 #ffffff80}
 .stage .goodline{color:#303940}
 .stage .next .box{background:#ffffffb8;color:#20272d}
-</style>
+#dialH{touch-action:none;user-select:none}.micro{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}.micro button{min-width:64px;min-height:48px;border:1px solid #626b72;border-radius:12px;background:#20272d;color:white;font-size:24px}.micro button:disabled{opacity:.4}.ledmid{flex-wrap:wrap}.ledbtns{width:100%}.ledbtns .ledb{min-height:92px;font-size:25px}.ledtara{min-height:44px}#dialH.drag .wheel{transition:none} </style>
 </head>
 <body>
 <header><div class="wrap">
@@ -245,7 +245,7 @@ header h1{white-space:normal;overflow-wrap:normal}
         <div class="ledbar" aria-hidden="true"><i class="zone"></i><i class="fill" id="ledF"></i></div>
 
       </div>
-    <div class="knob" aria-live="polite"><div id="dialH"></div><div class="cap" id="dialCap"></div><div class="goodline" id="goodLine"></div><div class="next" id="nextH"></div><div id="rulerH"></div></div>
+    <div class="knob" aria-live="polite"><div id="dialH"></div><div class="cap" id="dialCap"></div><div class="micro"><button type="button" id="microMinus" aria-label="Más fino">−</button><span>0,01 raya</span><button type="button" id="microPlus" aria-label="Más grueso">+</button></div><div class="goodline" id="goodLine"></div><div class="next" id="nextH"></div><div id="rulerH"></div></div>
     </div>
     <div class="bag"><label for="bagd">Bolsa abierta el</label><input type="date" id="bagd"><span id="bagAge"></span></div>
     <div class="bagtip" id="bagTip"></div><div class="evolution" id="evolution"></div>
@@ -385,11 +385,11 @@ function rayas(r){
   if(!f)return W;
   return (W?W+" + ":"")+FR[f];
 }
-const fmt=g=>g.n+(g.r?" + "+rayas(g.r):"");
+const fmt=g=>g.n+(g.r?" + "+g.r.toLocaleString("es-ES",{maximumFractionDigits:2})+" rayas":"");
 const num=g=>{const {w,f}=split(g.r);return g.n+" + "+(w+f/10).toLocaleString("es-ES",{minimumFractionDigits:1})+" rayas"};
 const RM=(()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}})();
 const Z=33;
-const angleOf=g=>{const {w,f}=split(g.r);return Z+(g.n+(w+f/10)/4)*18};
+const angleOf=g=>Z+(g.n+g.r/4)*18;
 function eureka(g,big,lk,p,rot){
   const P=(r,ang)=>{const q=ang*Math.PI/180;return[(r*Math.sin(q)).toFixed(1),(-r*Math.cos(q)).toFixed(1)]};
   let t="";
@@ -437,7 +437,7 @@ function drawDial(el,g,big,lk){
   requestAnimationFrame(()=>{w.style.transform=`rotate(${to}deg)`});
 }
 function ruler(g){
-  const {w,f}=split(g.r),pos=w+f/10,K=4,W=340,x0=24,step=(W-48)/K,x=W-x0-pos*step;
+  const {w,f}=split(g.r),pos=g.r,K=4,W=340,x0=24,step=(W-48)/K,x=W-x0-pos*step;
   let t="";
   for(let i=0;i<=K;i++){const X=W-x0-i*step;t+=`<line x1="${X}" x2="${X}" y1="${i?30:20}" y2="56" stroke="currentColor" stroke-width="${i?2:3}" opacity="${i?.7:1}"/>`;if(i&&i<K)t+=`<line x1="${X+step/2}" x2="${X+step/2}" y1="48" y2="56" stroke="currentColor" stroke-width="1" opacity=".35"/>`}
   return `<svg class="ruler" viewBox="0 -4 ${W} 80" role="img" aria-label="${fmt(g)}"><line x1="${x0}" x2="${W-x0}" y1="56" y2="56" stroke="currentColor" stroke-width="2" opacity=".5"/>${t}<text x="${W-x0}" y="15" text-anchor="middle">${g.n}</text><text x="${x0}" y="15" text-anchor="middle" opacity=".55">${(g.n+1)%20}</text><path d="M${x} 58 l-10 16 h20z" fill="var(--c)"/><line x1="${x}" x2="${x}" y1="22" y2="58" stroke="var(--c)" stroke-width="5"/></svg>`;
@@ -456,8 +456,9 @@ function goodOf(c){
 }
 function current(c){
   const L=lockOf(c.id);
-  if(L&&!list(c.id).length)return{g:{n:L.n,r:L.r,v:L.v||0},how:"Ajuste fijado",locked:true};
-  const last=list(c.id)[0];
+  if(L)return{g:{n:L.n,r:L.r,v:L.v||0},how:"Ajuste fijado",locked:true};
+  const last=list(c.id)[0], M=shots["micro-"+c.id];
+  if(M&&(!last||M.ts>=last.ts))return {g:{n:M.n,r:M.r,v:M.v||0},how:"Ajuste manual guardado"};
   if(last){const d=new Date(last.ts);return{g:{n:last.n,r:last.r,v:last.v||0},how:"Última extracción, "+d.toLocaleDateString("es-ES",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+(last.good?" · ajuste bueno":"")}}
   const G=goodOf(c);
   if(G)return{g:G,how:"Ajuste bueno"};
@@ -508,8 +509,8 @@ function renderEvolution(c){
  const now=Math.floor(age/7)+1,key=c.id+'|'+date+'|'+now;
  if(weekKey!==key){weekKey=key;weekSelection=now;}
  const L=list(c.id).filter(x=>x.good&&dayIndex(x.ts)>=0&&x.ts<=Date.now()).reverse();
- const val=x=>{const {w,f}=split(x.r);return (x.v||0)*80+x.n*4+w+f/10};
- const diff=(a,b)=>{const d=Math.round((val(b)-val(a))*10)/10;return d===0?'Sin cambio':Math.abs(d).toLocaleString('es-ES')+' rayas '+(d<0?'más fino':'más grueso')};
+ const val=x=>(x.v||0)*80+x.n*4+x.r;
+ const diff=(a,b)=>{const d=Math.round((val(b)-val(a))*100)/100;return d===0?'Sin cambio':Math.abs(d).toLocaleString('es-ES')+' rayas '+(d<0?'más fino':'más grueso')};
  const day=x=>new Date(x.ts).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
  const count=Math.max(4,now),w=weekSelection;
  const W=L.filter(x=>Math.floor(dayIndex(x.ts)/7)+1===w),ref=W[W.length-1];weekReference=ref||null;
@@ -525,7 +526,7 @@ function renderCoffee(reset=true){
   const c=coffee(),k=current(c);
   document.documentElement.style.setProperty("--c",c.color);
   $("name").textContent=c.name;$("kind").textContent=c.kind;$("status").textContent=k.how;
-  const lk=!!lockOf(c.id),lb=$("lock");lb.setAttribute("aria-pressed",lk);
+  const lk=!!lockOf(c.id),lb=$("lock");$("microMinus").disabled=$("microPlus").disabled=lk;lb.setAttribute("aria-pressed",lk);
   lb.innerHTML=(lk?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Desbloquear':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>Fijar posición');
   $("good").disabled=lk;$("goodL").textContent=lk?"Hay un ajuste fijado: desbloquéalo para cambiarlo":"Este es el ajuste bueno para este café";
   {const L=lockOf(c.id),G=goodOf(c);drawDial($("dialH"),k.g,true,L);$("dialCap").textContent=fmt(k.g)+" · vuelta "+(k.g.v||0);$("goodLine").textContent=L?(fmt(L)===fmt(k.g)?"Fijado en esta posición":"Ajuste fijado: "+fmt(L)):(G&&fmt(G)!==fmt(k.g)?"Ajuste bueno: "+fmt(G):"")}$("rulerH").innerHTML=ruler(k.g);
@@ -546,7 +547,7 @@ function renderCoffee(reset=true){
   renderHist();
   if(!reset)return;
   const last=list(c.id)[0];
-  form=last?{n:last.n,r:last.r,v:last.v||0}:{...k.g,v:k.g.v||0};
+  form={...k.g,v:k.g.v||0};
   $("dose").value=last?.dose||16;$("yield").value="";$("time").value="";$("note").value="";$("good").checked=false;
   taste=null;syncTaste();renderForm();$("verdict").textContent="";
 }
@@ -615,7 +616,7 @@ $("f").addEventListener("submit",async e=>{
   e.preventDefault();
   if(tick)$("tbtn").click();
   const num=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)?x:null};
-  const s={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),coffee:cur,ts:Date.now(),n:form.n,r:+form.r.toFixed(1),v:form.v||0,
+  const s={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),coffee:cur,ts:Date.now(),n:form.n,r:+form.r.toFixed(2),v:form.v||0,
     dose:num($("dose").value),yield:num($("yield").value),time:num($("time").value),taste,note:$("note").value.trim().slice(0,500),good:$("good").checked&&!lockOf(cur)};
   if(s.good)for(const o of list(cur))if(o.good){await put({...o,good:false})}
   await put(s);
@@ -624,6 +625,15 @@ $("f").addEventListener("submit",async e=>{
   toast("Extracción guardada",null);$("ledB").textContent="Empezar";showT(0,false);
   try{document.querySelector(".hero").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}catch(x){}
 });
+
+
+function microMove(delta){if(lockOf(cur))return;const g=current(coffee()).g;let q=Math.max(0,Math.round(((g.v||0)*80+g.n*4+g.r)*100)+delta);const v=Math.floor(q/8000),n=Math.floor(q%8000/400),r=(q%400)/100;const m={id:"micro-"+cur,type:"micro",coffee:cur,n,r,v,ts:Date.now()};put(m);form={n,r,v};renderCoffee(false);renderForm();}
+$("microMinus").onclick=()=>microMove(-1);$("microPlus").onclick=()=>microMove(1);
+const dial=$("dialH");let drag=null;
+function dialAngle(e){const b=dial.getBoundingClientRect();return Math.atan2(e.clientY-(b.top+b.height*174/296),e.clientX-(b.left+b.width/2))*180/Math.PI;}
+dial.addEventListener("pointerdown",e=>{if(lockOf(cur)||drag)return;drag={id:e.pointerId,a:dialAngle(e),carry:0};dial.setPointerCapture(e.pointerId);dial.classList.add("drag");});
+dial.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;const a=dialAngle(e),d=((a-drag.a+540)%360)-180;drag.a=a;drag.carry-=d*100/4.5;const k=Math.trunc(drag.carry);if(k){drag.carry-=k;microMove(k);}});
+function endDrag(){drag=null;dial.classList.remove("drag");}dial.addEventListener("pointerup",endDrag);dial.addEventListener("pointercancel",endDrag);dial.addEventListener("lostpointercapture",endDrag);
 
 let lockArm=false,lockT=null;
 $("lock").addEventListener("click",async()=>{
