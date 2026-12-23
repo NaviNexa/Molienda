@@ -23,7 +23,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;touch-action:manipulation}
+html{touch-action:manipulation}
 :focus-visible{outline:3px solid var(--crema);outline-offset:2px}
 header{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%235a3a26%22%20stroke-width%3D%222%22%20opacity%3D%22.55%22%3E%3Cg%20transform%3D%22translate%2816%2018%29%20rotate%28-30%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3Cg%20transform%3D%22translate%2848%2046%29%20rotate%2825%29%22%3E%3Cellipse%20rx%3D%227%22%20ry%3D%2210%22/%3E%3Cpath%20d%3D%22M0-10c-3%205%203%2015%200%2020%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/64px 64px,linear-gradient(180deg,#3a2416,#24160e);color:#f6e9dc;padding:14px 16px 0;border-bottom:4px solid var(--crema)}
 .wrap{max-width:720px;margin:0 auto}
@@ -211,7 +212,7 @@ header h1{white-space:normal;overflow-wrap:normal}
 .stage .knob .cap,.stage .ruler{color:#20272d!important;text-shadow:0 1px 0 #ffffff80}
 .stage .goodline{color:#303940}
 .stage .next .box{background:#ffffffb8;color:#20272d}
-#dialH{touch-action:none;user-select:none}.micro{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}.micro button{min-width:64px;min-height:48px;border:1px solid #626b72;border-radius:12px;background:#20272d;color:white;font-size:24px}.micro button:disabled{opacity:.4}.ledmid{flex-wrap:wrap}.ledbtns{width:100%}.ledbtns .ledb{min-height:92px;font-size:25px}.ledtara{min-height:44px}#dialH.drag .wheel{transition:none} </style>
+#dialH{touch-action:none;user-select:none;-webkit-user-select:none}.micro button{touch-action:manipulation;-webkit-user-select:none;user-select:none}.micro{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0}.micro button{min-width:64px;min-height:48px;border:1px solid #626b72;border-radius:12px;background:#20272d;color:white;font-size:24px}.micro button:disabled{opacity:.4}.ledmid{flex-wrap:wrap}.ledbtns{width:100%}.ledbtns .ledb{min-height:92px;font-size:25px}.ledtara{min-height:44px}#dialH.drag .wheel{transition:none} </style>
 </head>
 <body>
 <header><div class="wrap">
@@ -628,7 +629,11 @@ $("f").addEventListener("submit",async e=>{
 
 
 function microMove(delta){if(lockOf(cur))return;const g=current(coffee()).g;let q=Math.max(0,Math.round(((g.v||0)*80+g.n*4+g.r)*100)+delta);const v=Math.floor(q/8000),n=Math.floor(q%8000/400),r=(q%400)/100;const m={id:"micro-"+cur,type:"micro",coffee:cur,n,r,v,ts:Date.now()};put(m);form={n,r,v};renderCoffee(false);renderForm();}
-$("microMinus").onclick=()=>microMove(-1);$("microPlus").onclick=()=>microMove(1);
+{const hold=(id,d)=>{const b=$(id);let t1=null,t2=null;const stop=()=>{clearTimeout(t1);clearInterval(t2);t1=t2=null};
+  b.addEventListener("pointerdown",e=>{e.preventDefault();if(b.disabled)return;microMove(d);t1=setTimeout(()=>{t2=setInterval(()=>microMove(d),120)},450)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener("click",e=>e.preventDefault());};
+ hold("microMinus",-1);hold("microPlus",1);}
 const dial=$("dialH");let drag=null;
 function dialAngle(e){const b=dial.getBoundingClientRect();return Math.atan2(e.clientY-(b.top+b.height*174/296),e.clientX-(b.left+b.width/2))*180/Math.PI;}
 dial.addEventListener("pointerdown",e=>{if(lockOf(cur)||drag)return;drag={id:e.pointerId,a:dialAngle(e),carry:0};dial.setPointerCapture(e.pointerId);dial.classList.add("drag");});
