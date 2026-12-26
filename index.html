@@ -390,7 +390,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let customsLoaded=false,shownId=null,shots={},cur=COFFEES[0].id,form={n:8,r:0.75},taste=null,db=null,uid=null,live=false;
 try{shots=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){shots={}}
-try{if(!localStorage.getItem("molienda-reset-v8")){for(const [id,n,r] of [["brasil",8,0.5],["strong",7,2]]){delete shots["micro-"+id];shots["lock-"+id]={id:"lock-"+id,type:"lock",coffee:id,locked:true,n,r,v:0,ts:Date.now()}}localStorage.setItem(LS,JSON.stringify(shots));localStorage.setItem("molienda-reset-v8","1")}}catch(e){}
+try{let ch=false;for(const [id,n,r] of [["brasil",8,0.5],["strong",7,2]]){if(!shots["lock-"+id]){shots["lock-"+id]={id:"lock-"+id,type:"lock",coffee:id,locked:true,n,r,v:0,ts:Date.now()};ch=true}}if(ch)localStorage.setItem(LS,JSON.stringify(shots))}catch(e){}
 try{const h=decodeURIComponent(location.hash.slice(1));if(allC().some(c=>c.id===h))cur=h}catch(e){}
 
 const FR=["","un pelín","un cuarto de raya","casi media raya","media raya menos un poco","media raya","media raya y un poco","pasada la media raya","casi la raya","rozando la raya"];
